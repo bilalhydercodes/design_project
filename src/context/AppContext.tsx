@@ -93,7 +93,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const hydratedFromApi = useRef(false);
   const isStaticHost =
     typeof window !== 'undefined' &&
-    window.location.hostname.endsWith('github.io');
+    (window.location.hostname.endsWith('github.io') ||
+      window.location.hostname.endsWith('netlify.app'));
 
   // Hydrate from backend API on mount (skipped on static GitHub Pages)
   useEffect(() => {
